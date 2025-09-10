@@ -1,131 +1,236 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SUNABACO珈琲</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      background: #fafafa;
-    }
-    header {
-      text-align: center;
-      padding: 20px;
-      background: #4b2e1e;
-      color: white;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.8em;
-    }
-    header p {
-      margin: 5px 0 0;
-      font-size: 1em;
-    }
-    nav {
-      display: flex;
-      justify-content: space-around;
-      background: #e4c590;
-      padding: 10px 0;
-    }
-    nav a {
-      text-decoration: none;
-      color: #333;
-      font-weight: bold;
-    }
-    section {
-      padding: 15px;
-    }
-    section img {
-      max-width: 100%;
-      border-radius: 10px;
-    }
-    .flex {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .owner {
-      text-align: center;
-    }
-    footer {
-      background: #333;
-      color: white;
-      text-align: center;
-      padding: 20px 10px;
-      font-size: 0.9em;
-    }
-    footer a {
-      color: #ffd700;
-      text-decoration: none;
-      margin: 0 5px;
-    }
-    .map {
-      margin: 15px 0;
-      background: #ddd;
-      height: 180px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 10px;
-      font-size: 0.9em;
-      color: #555;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNABACO珈琲</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px 0;
+  background-color: #f2ebe3;
+  color: #333;
+  display: flex;
+  justify-content: center;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* ヘッダー */
+header {
+  text-align: center;
+  padding: 20px 20px;
+  border-radius: 10px;
+  margin-bottom: 50px;
+  font-family: 'Dancing Script', cursive;
+  color: #fff8f0;
+  background: linear-gradient(145deg, #6aa14c, #5a8f4d);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.05) 1px,
+    transparent 1px,
+    transparent 8px
+  ), linear-gradient(145deg, #6aa14c, #5a8f4d);
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+header h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 700;
+  color: #fff8f0;
+  text-shadow: 1px 1px 3px #3c5c34;
+}
+header h1 i { color: #f9d976; margin-right: 8px; }
+header p { margin: 4px 0; font-size: 1em; }
+
+/* セクション */
+section {
+  background-color: #fff8f0;
+  padding: 40px 30px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+section h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2em;
+  color: #c49a6c;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #c49a6c;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.text-content {
+  font-size: 1.1em;
+  line-height: 1.9;
+  color: #4b2e1e;
+}
+
+/* 三列ブロック */
+.three-columns {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.three-columns > div {
+  flex: 1 1 30%;
+  min-width: 280px;
+  box-sizing: border-box;
+  background-color: #fff8f0;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.05em;
+}
+.menu-list li {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: none;
+  transition: all 0.2s ease-in-out;
+}
+.menu-list li:hover {
+  color: #fff8f0;
+  background-color: #4b2e1e;
+  border-radius: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.menu-list span { color: #4b2e1e; font-weight: bold; }
+.menu-list li:hover span { color: #fff8f0; }
+.menu-list li i { margin-right: 8px; color: #c49a6c; transition: color 0.2s; }
+.menu-list li:hover i { color: #fff8f0; }
+
+.map iframe { width: 100%; height: 280px; border: none; border-radius: 10px; }
+
+a { color: #c49a6c; text-decoration: none; }
+a:hover { color: #4b2e1e; }
+
+/* フッター */
+footer {
+  background: linear-gradient(145deg, #6aa14c, #5a8f4d);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.05) 1px,
+    transparent 1px,
+    transparent 8px
+  ), linear-gradient(145deg, #6aa14c, #5a8f4d);
+  text-align: center;
+  padding: 50px 20px; 
+  border-radius: 10px;
+  color: #fff8f0;
+  font-family: 'Dancing Script', cursive;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* レスポンシブ */
+@media (max-width: 1024px) {
+  header h1 { font-size: 2em; }
+  section h2 { font-size: 1.8em; }
+}
+@media (max-width: 768px) {
+  .three-columns { flex-direction: column; gap: 20px; }
+  .three-columns > div { width: 100%; }
+  header h1 { font-size: 1.8em; }
+  section h2 { font-size: 1.6em; }
+  .text-content { font-size: 1em; line-height: 1.7; }
+}
+@media (max-width: 480px) {
+  header h1 { font-size: 1.5em; }
+  section h2 { font-size: 1.4em; }
+  .text-content { font-size: 0.95em; line-height: 1.6; }
+  .menu-list li { font-size: 0.95em; }
+}
+</style>
 </head>
 <body>
 
+<div class="container">
+
   <header>
-    <h1>SUNABACO珈琲</h1>
-    <p>キャッチコピーが入ります</p>
-    <p>📞 店舗連絡先: 000-0000-0000</p>
+    <h1><i class="fa-solid fa-mug-saucer"></i> SUNABACO珈琲</h1>
+    <p>香り高く、心地よいひとときを</p>
+    <p>📞 087-8888-0000</p>
   </header>
 
-  <nav>
-    <a href="#new">NEW</a>
-    <a href="#menu">MENU</a>
-    <a href="#photo">PHOTO</a>
-    <a href="#review">REVIEW</a>
-  </nav>
-
-  <section id="new">
-    <h2>カフェオレのこだわり</h2>
-    <div class="flex">
-      <img src="coffee.jpg" alt="カフェオレ">
-      <p>当店自慢のカフェオレは、厳選した豆とこだわりのミルクで作られています。他では味わえないまろやかさをぜひ。</p>
-    </div>
-  </section>
-
-  <section id="owner">
-    <h2>オーナー紹介</h2>
-    <div class="flex">
-      <div>
-        <p>オーナーの経歴やお店を始めたきっかけを紹介する文章をここに入れます。</p>
-      </div>
-      <img src="owner.jpg" alt="オーナー写真" style="max-width:120px; border-radius:50%;">
-    </div>
-  </section>
-
-  <section id="access">
-    <h2>アクセス</h2>
-    <div class="map">地図が入ります</div>
-    <p>住所: ○○市○○町1-2-3</p>
-    <p>TEL: 000-0000-0000</p>
-    <p>OPEN 10:00 / CLOSE 20:00</p>
-    <p>定休日: 水曜日</p>
-    <p>
-      <a href="#">Instagram</a> | <a href="#">QRコード</a>
+  <section id="coffee">
+    <h2><i class="fa-solid fa-mug-hot"></i>カフェオレのこだわり</h2>
+    <p class="text-content">
+      SUNABACO珈琲のカフェオレは、毎日丁寧に焙煎された豆と新鮮なミルクを使用。
+      口に含んだ瞬間、香りとまろやかさが広がり、心が温まる一杯です。
+      ゆったりとした時間を楽しむ特別な味わいをぜひお楽しみください。
     </p>
   </section>
 
+  <section id="shop">
+    <h2><i class="fa-solid fa-shop"></i>お店の紹介</h2>
+    <p class="text-content">
+      木目調の落ち着いた空間で、友人との会話や読書、一人の時間も心地よく過ごせます。
+      丁寧なサービスと居心地の良さを大切にし、地元の方々に愛される温かい雰囲気のカフェです。
+    </p>
+  </section>
+
+  <div class="three-columns">
+    <div>
+      <h2><i class="fa-solid fa-list"></i>メニュー</h2>
+      <ul class="menu-list">
+        <li><i class="fa-solid fa-mug-hot"></i>カフェラテ <span>550円</span></li>
+        <li><i class="fa-solid fa-mug-hot"></i>カプチーノ <span>600円</span></li>
+        <li><i class="fa-solid fa-mug-hot"></i>アメリカーノ <span>500円</span></li>
+        <li><i class="fa-solid fa-mug-hot"></i>カフェモカ <span>650円</span></li>
+        <li><i class="fa-solid fa-mug-hot"></i>エスプレッソ <span>450円</span></li>
+        <li><i class="fa-solid fa-mug-hot"></i>抹茶カフェオレ <span>650円</span></li>
+        <li><i class="fa-solid fa-star"></i>季節のスペシャルドリンク <span>700円</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2><i class="fa-solid fa-info-circle"></i>店舗情報</h2>
+      <p>住所: 高松市瓦町1-2-3</p>
+      <p>OPEN 10:00 / CLOSE 20:00</p>
+      <p>定休日: 水曜日</p>
+      <p>
+        <a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a> | 
+        <a href="#"><i class="fa-solid fa-qrcode"></i>QRコード</a>
+      </p>
+    </div>
+
+    <div>
+      <h2><i class="fa-solid fa-map-location-dot"></i>地図</h2>
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=高松市瓦町1-2-3&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <p>&copy; 2025 SUNABACO珈琲</p>
+    &copy; 2025 SUNABACO珈琲
   </footer>
 
+</div>
 </body>
 </html>
